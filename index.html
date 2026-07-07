@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kananek Profile - Web Landing Page</title>
+    <!-- นำเข้าฟอนต์และไอคอน -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ตั้งค่าพื้นฐาน */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0f19; /* พื้นหลังดำเข้มสไตล์อวกาศ */
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* ตกแต่งแถบเลื่อน (Scrollbar) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff79c6;
+            border-radius: 4px;
+        }
+
+        /* Container หลักควบคุมความกว้าง */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ส่วนหัวของหน้าเว็บ (Hero Section) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 121, 198, 0.15) 0%, transparent 50%);
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h1 span {
+            color: #ff79c6;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        /* รูปโปรไฟล์ */
+        .profile-wrapper {
+            position: relative;
+        }
+
+        .profile-img-container {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #ff79c6;
+            box-shadow: 0 0 25px rgba(255, 121, 198, 0.4);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* กล่องเนื้อหาทั่วไป (Sections) */
+        section {
+            padding: 100px 0;
+            border-top: 1px solid #1e293b;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            color: #ffffff;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: #ff79c6;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ประวัติการศึกษาและการจัดวางข้อมูล */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-card {
+            background: #111827;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #1e293b;
+        }
+
+        .info-card h3 {
+            color: #ff79c6;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        .info-list li i {
+            margin-right: 10px;
+            color: #ff79c6;
+            width: 20px;
+        }
+
+        /* สไตล์กราฟวงกลม (Circular Skills) */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .chart-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .chart-box {
+            background: #111827;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #1e293b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* สร้างกราฟวงกลมด้วย conic-gradient */
+        .circle-graph {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        /* ข้อมูลความชอบแต่ละส่วน */
+        .graph-60 { background: conic-gradient(#ff79c6 0% 60%, #1f2937 60% 100%); }
+        .graph-80 { background: conic-gradient(#ff79c6 0% 80%, #1f2937 80% 100%); }
+        .graph-30 { background: conic-gradient(#ff79c6 0% 30%, #1f2937 30% 100%); }
+        .graph-90 { background: conic-gradient(#ff79c6 0% 90%, #1f2937 90% 100%); }
+
+        .circle-graph::after {
+            content: '';
+            position: absolute;
+            width: 96px;
+            height: 96px;
+            background: #111827;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .graph-value {
+            position: relative;
+            z-index: 2;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .graph-label {
+            font-size: 1rem;
+            color: #9ca3af;
+        }
+
+        /* ตกแต่งความถนัดเกมและกีฬา */
+        .skills-section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .skills-section-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skill-item {
+            background: #111827;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #1e293b;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            color: #ff79c6;
+        }
+
+        .skill-detail h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .skill-detail p {
+            color: #9ca3af;
+            font-size: 1rem;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            background: #312e81;
+            color: #c7d2fe;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-weight: 500;
+            border: 1px solid #4338ca;
+        }
+
+        /* ส่วนท้ายเว็บ (Footer) */
+        footer {
+            background: #090d16;
+            padding: 40px 0;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. หน้าแรกสุด (Hero Section) -->
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>สวัสดีครับ ผมชื่อ <span>เบสท์</span></h1>
+                <p class="subtitle">นายกัณฑ์เอนก ก้อนทอง</p>
+                <p style="color: #9ca3af; max-width: 500px; font-weight: 300;">ยินดีต้อนรับเข้าสู่เว็บไซต์ข้อมูลส่วนตัวของผม นิสิตวิศวกรรมคอมพิวเตอร์ ผู้รักในการเล่นเกม กีฬา และแมว</p>
+            </div>
+            <div class="profile-wrapper">
+                <div class="profile-img-container">
+                    <!-- ลิงก์รูปภาพของคุณเบสท์ -->
+                    <img src="66547.jpg" alt="กัณฑ์เอนก ก้อนทอง" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. ประวัติส่วนตัวและการศึกษา -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">ข้อมูลประวัติส่วนตัว</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>ประวัติเบื้องต้น</h3>
+                    <ul class="info-list">
+                        <li><i class="fa-solid fa-user"></i> <strong>ชื่อ-นามสกุล:</strong> นายกัณฑ์เอนก ก้อนทอง</li>
+                        <li><i class="fa-solid fa-star"></i> <strong>ชื่อเล่น:</strong> เบสท์ (Best)</li>
+                        <li><i class="fa-solid fa-cake-candles"></i> <strong>วันเกิด:</strong> วันอาทิตย์ที่ 20 กุมภาพันธ์ พ.ศ. 2549</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>การศึกษาปัจจุบัน</h3>
+                    <ul class="info-list">
+                        <li><i class="fa-solid fa-building-columns"></i> <strong>สถาบัน:</strong> มหาวิทยาลัยกาฬสินธุ์</li>
+                        <li><i class="fa-solid fa-graduation-cap"></i> <strong>คณะ:</strong> วิศวกรรมศาสตร์</li>
+                        <li><i class="fa-solid fa-laptop-code"></i> <strong>สาขา:</strong> วิศวกรรมคอมพิวเตอร์</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. กราฟวงกลมแสดงลักษณะนิสัยตามที่อาจารย์สั่ง -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">ลักษณะส่วนบุคคล (Attributes)</h2>
+            <div class="chart-grid">
+                <!-- วงกลม 1 -->
+                <div class="chart-box">
+                    <div class="circle-graph graph-80">
+                        <span class="graph-value">80%</span>
+                    </div>
+                    <span class="graph-label">ความรับผิดชอบ</span>
+                </div>
+                <!-- วงกลม 2 -->
+                <div class="chart-box">
+                    <div class="circle-graph graph-90">
+                        <span class="graph-value">90%</span>
+                    </div>
+                    <span class="graph-label">ความเข้ากับผู้อื่นได้</span>
+                </div>
+                <!-- วงกลม 3 -->
+                <div class="chart-box">
+                    <div class="circle-graph graph-60">
+                        <span class="graph-value">60%</span>
+                    </div>
+                    <span class="graph-label">ความมนุษยสัมพันธ์</span>
+                </div>
+                <!-- วงกลม 4 -->
+                <div class="chart-box">
+                    <div class="circle-graph graph-30">
+                        <span class="graph-value">30%</span>
+                    </div>
+                    <span class="graph-label">ความกล้าแสดงออก</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ความถนัดด้านเกมและกีฬา -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">ความสามารถและความชอบ</h2>
+            <div class="skills-section-grid">
+                
+                <!-- เกม -->
+                <div class="skill-item">
+                    <div class="skill-icon"><i class="fa-solid fa-gamepad"></i></div>
+                    <div class="skill-detail">
+                        <h4>ความถนัดด้านการเล่นเกม</h4>
+                        <p>ชอบเล่นเกมแนว Tactical Shooter โดยเฉพาะเกม <strong>Valorant</strong></p>
+                        <span class="rank-badge">Peak Rank: Ascendant 2</span>
+                    </div>
+                </div>
+
+                <!-- กีฬา บาส -->
+                <div class="skill-item">
+                    <div class="skill-icon"><i class="fa-solid fa-basketball"></i></div>
+                    <div class="skill-detail">
+                        <h4>กีฬา บาสเกตบอล</h4>
+                        <p>ความถนัดในการเล่นกีฬาตำแหน่ง <strong>Center (C)</strong> คอยคุมโซนใต้แป้นและรีบาวด์</p>
+                    </div>
+                </div>
+
+                <!-- กีฬา วอลเลย์ -->
+                <div class="skill-item">
+                    <div class="skill-icon"><i class="fa-solid fa-volleyball"></i></div>
+                    <div class="skill-detail">
+                        <h4>กีฬา วอลเลย์บอล</h4>
+                        <p>ความถนัดในการเล่นกีฬาตำแหน่ง <strong>Middle Blocker (MB)</strong> ตัวบล็อกกลางและทำคะแนนบอลเร็ว</p>
+                    </div>
+                </div>
+
+                <!-- ไลฟ์สไตล์อื่นๆ -->
+                <div class="skill-item">
+                    <div class="skill-icon"><i class="fa-solid fa-heart"></i></div>
+                    <div class="skill-detail">
+                        <h4>ไลฟ์สไตล์ที่ชอบ</h4>
+                        <p>เป็นทาสแมว (ชอบแมวมาก) และชอบฟังเพลงผ่อนคลายจากวงโปรดอย่าง <strong>PURPEECH</strong></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้าย -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Kananek Konthong. All Rights Reserved. | Kalasin University</p>
+        </div>
+    </footer>
+
+</body>
+</html>
